@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 
 # Get file path and open file
-path = Path(__file__).parent / "inputd1.txt"
+path = Path(__file__).parent / "input/inputd1.txt"
 arr = np.loadtxt(path, dtype=int)          
 
 # Count the number of  occurances for every unique value
