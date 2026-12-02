@@ -154,6 +154,23 @@ d2_start = "r"
 # program
 avaiable = "rybryb"
 
+# IDEA
+# The best option is always travelling to the same letter/position (in this case distance 6)
+# so get the program, rearrange it
+# so get the program, count each each occurance
+# if we start from r with program rybryb
+# the occurances are
+# r: 2
+# y: 2
+# b: 2
+# so 6 times the number of occurances of r
+# then figure out what the next best move is (make a function for that)
+# the same logic again
+# repeat until exhausted (no more options)
+
+# I could even re-use some code from day 01 to count the number of occurances? neat.
+# oh and build a computational timer i guess.
+
 #best distance
 # row corresponding with r rybryb
 # get max distance
