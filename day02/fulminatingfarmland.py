@@ -29,6 +29,7 @@
 # Get modules
 from pathlib import Path #just for importing the puzzle file for now
 import time # to test the computational speed for several solutions, out of curiousity
+from collections import Counter # Added for part 2
 
 ## Get file path and open file
 path = Path(__file__).parent / "input/inputd2.txt"
@@ -150,9 +151,23 @@ print("Part 1:", totaldistance)
 # go that option and remove it from the avaiable waypoints
 # repeat until done
 # for example, start at r
-d2_start = "r"
-# program
-avaiable = "rybryb"
+
+current = "r"                   # Start at r
+counts = Counter(program)
+total = 0                       # Init a total distance
+
+while sum(counts.values()) > 0:          # while anything is left
+    best = None
+    for c in counts:
+        if counts[c] > 0:
+            if best is None or table[(current, c)] > table[(current, best)]:
+                best = c
+    total += table[(current, best)]
+    counts[best] -= 1
+    current = best
+
+print(total)
+
 
 # IDEA
 # The best option is always travelling to the same letter/position (in this case distance 6)
