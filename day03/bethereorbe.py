@@ -18,7 +18,7 @@ from pathlib import Path    # Just for importing the puzzle file for now
 start = time.perf_counter()
 
 # Get file path and open file
-path = Path(__file__).parent / "input/testgrid_part2.txt"
+path = Path(__file__).parent / "input/inputd3.txt"
 grid = path.read_text().splitlines()   # .splitlines() splits every new line so we get a "2D array"
 
 # Gridsize
@@ -145,3 +145,47 @@ print(side_length)
 
 # Maybe a really fancy solution with vector/matrix rotation is also possible?
 #
+
+# double loop over all trees and their happy little friends
+squares=0
+for row1,col1 in trees:
+    for row2,col2 in trees:
+        #print("tree at row",row,"column ",col)
+        # col1 and row1 belong to the tree we're looking at, col2 and row2 it's nearest (horizontal) neighbour
+        # So this needs an if-statement to look at only the same row or I would comparing EVERY tree
+        #if row1==row2 and col2 > col1: # c2>c1 so we don't compare it with itself
+            dx = col2 - col1    # horizontal distance
+            dy = row2 - row1    # vertical distance
+
+            #what are now neighbours? let's say that in the case of rotated grids the next tree
+            # 1. is never on the same row, meaning dy > 0
+            # 2. Pick one direction to look, let's say to the right (dx is positive) dx > 0
+            # 3. Don't compare it with itself, dx and dy cannot be zero at the same time
+            # 4. dx can be zero for cases where it's on the same row
+            if dx>=0 and dy>0 : # c2>c1 so we don't compare it with itself
+                # now i'm missing a lot of points. are unrotated squares also to be taken into account?
+                # in that i would have to add row1==row2 and col2 > col1: # c2>c
+            #print("Tree at",(row1,col1),"has a neighbour at distances","dx",dx)
+            # Let's look if a dy of that number exists
+            # let's assume we look at tree (0,0) with a neighbour (0,2)
+            # there's a square if two other trees exist: (2,0) and (2,2).
+            #if grid[]][] == "#" and grid[][] == "#"
+            # wait i can search for this in "trees"
+
+            #so the four corners are
+            # x1 = row1, col1
+            # x2 = row2, col2
+            # x3 = row1-dx, col1+dy
+            # x4 = row2-dx, col2+dy
+
+            # now we can count with same logic, but the problem is different
+            # what is now the definition of a neighbour? being on the same row no longer works
+            # hmmmmmmmmmmm
+
+
+                if (row1-dx,col1+dy) in tree_set and (row2-dx,col2+dy) in tree_set:
+                    squares=squares+1
+# Print the solution!
+print("There are",squares,"squares.")
+# Finally, print the performance, because I'm a huge nerd and want to keep track of these things
+print("Solution finished in:", time.perf_counter() - start,"seconds.")
