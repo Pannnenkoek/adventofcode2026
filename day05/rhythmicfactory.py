@@ -34,10 +34,12 @@ start = time.perf_counter()
 # list of button presses
 
 # time to write functions, I guess
+# [9] [*9] [/2] [1->9]
+
 def append_A(disp,A):
     print("Added",A)  
     return int( str(disp) + str(A) )
-    
+
 
 def multiply_A(disp,A):
     print("Multiplied by", A)
@@ -74,14 +76,39 @@ from itertools import product,permutations
 buttons = ["A", "B", "C", "D", "E", "F"]
 combos={} # new empty set
 
-for perm1 in permutations("ABCDEF",3):
+for perm1 in product(buttons,repeat=3):
 
-  combos.add(perm1)
+  print(perm1)
 
+  # product is better here it has no duplicates and allow repetition, whereas permutation doesn't
 
-  # product is better here
+# A function that starts with a display, gets an input of 1,2, or 3 buttons to push
+# where each button calls some function
 
+# for this I will change the functions to accept a button and parse the input
+buttons = {
+  "A": append_A,
+  "B": multiply_A,
+  "C": divide_A,
+  "D": replace_A_B,
+  "E": squidward,
+  "F": bkspc
+}
 
+def push_button(input):
+     buttons[input]()
+
+disp=0
+A: [9]
+B: [*9]
+C: [/2]
+D: [1->9]
+
+def GetValue(disp):
+  case A:
+   disp)
+  # do cool shit
+  return disp
 
 
 # create a set with the numbers we can obtain 
