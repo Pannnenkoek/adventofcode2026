@@ -6,10 +6,11 @@
 ##################################################################
 # import exports pick em up set em down
 ##################################################################
-import time                         # So I can track computational speed
-from pathlib import Path            # Just for importing the puzzle file for now
-from collections import Counter     # Yes
-import math
+import time                                 # So I can track computational speed
+from pathlib import Path                    # Just for importing the puzzle file for now
+from collections import Counter             # One, one module, ah ah ah
+import math                                 # omgmath
+from itertools import product,permutations  # product is better here it has no duplicates and allow repetition, whereas permutation doesn't
 
 ##################################################################
 # FANCY MICROWAVES FOR EVERYONE
@@ -49,17 +50,49 @@ def divide_A(disp,A):
     print("Divided by A")
     return (disp/A)
 
-def replace_A_B(disp,A,B):
+def replace_A_B(disp,AB):
     n=str(disp)
-    print("Changed",A,"into",B)
-    return( int(n.replace(str(A),str(B))) )
+    a,b=AB
+    print("Changed",a,"into",b)
+    return( int(n.replace(str(a),str(b))) )
 
-def squidward(disp): # Because it changes into base 8. Octo. OCTO. From Spongebob. Get it.
+def squidward(disp,_): # Because it changes into base 8. Octo. OCTO. From Spongebob. Get it.
     return int(format(disp,"o")) 
 
-def bkspc(disp): # append_A function in reverse!
+def bkspc(disp,_): # append_A function in reverse!
     n=str(disp)
     return int(n[:-1]) # since [:-1] is a shortcut for removing the last character
+
+
+
+
+# A function that starts with a display, gets an input of 1,2, or 3 buttons to push
+# where each button calls some function
+
+# for this I will change the functions to accept a button and parse the input
+def parse(label):
+    if label == "oct":
+        return (squidward, None)
+    if label == "bksp":
+        return (bkspc, None)
+    if label.startswith("*"):
+        return (multiply_A, int(label[1:]))     # "*9"[1:] → "9"
+    if label.startswith("/"):
+        return (divide_A, int(label[1:]))
+    if "->" in label:
+        return (replace_A_B, label.split("->")) # "1->9" → ["1", "9"]
+    return (append_A, label)       
+
+labels = "[9] [*9] [/2] [1->9] [oct] [bksp]".replace("[", "").replace("]", "").split()
+buttons = [parse(label) for label in labels]
+
+print(buttons[1])
+
+# number from button
+
+print(labels[1])
+
+number={}
 
 
 # three button presses and 6 different buttons
@@ -71,44 +104,7 @@ def bkspc(disp): # append_A function in reverse!
 # ABB etc etc etc
 # 6*6*6=216 combinations
 # and we also need to take into acocunt the instances that one or two buttons are pressed
-from itertools import product,permutations
 
-buttons = ["A", "B", "C", "D", "E", "F"]
-combos={} # new empty set
-
-for perm1 in product(buttons,repeat=3):
-
-  print(perm1)
-
-  # product is better here it has no duplicates and allow repetition, whereas permutation doesn't
-
-# A function that starts with a display, gets an input of 1,2, or 3 buttons to push
-# where each button calls some function
-
-# for this I will change the functions to accept a button and parse the input
-buttons = {
-  "A": append_A,
-  "B": multiply_A,
-  "C": divide_A,
-  "D": replace_A_B,
-  "E": squidward,
-  "F": bkspc
-}
-
-def push_button(input):
-     buttons[input]()
-
-disp=0
-A: [9]
-B: [*9]
-C: [/2]
-D: [1->9]
-
-def GetValue(disp):
-  case A:
-   disp)
-  # do cool shit
-  return disp
 
 
 # create a set with the numbers we can obtain 
@@ -122,8 +118,6 @@ def GetValue(disp):
                    
 # Initial display. Assuming the display has four digtis
 disp = 0
-numpresses=3
-numbuttons=6
 
 
 

@@ -56,7 +56,56 @@ lines = path.read_text().splitlines()   # .splitlines() splits every new line so
 #G is +0,-0 from H
 #D is between E and B
 
-# regular expression!
+# regular expressions to the rescue i guess
+# three patterns
+#Pattern 1: A is at x,y
+#Pattern 2: A is between B and C
+#Pattern 3: A is x,y from B
 
-# 4D-array
-# name,x,y,bIsKnown
+#P1: ([A-Z]+) is at (\d+),(\d+)
+#P2: ([A-Z]+) is between ([A-Z]+) and ([A-Z]+)
+#P3: ([A-Z]+) is (\d+),(\d+) from ([A-Z]+)
+# parentheses create groups: .group(1), .group(2), .group(3)
+
+# Look into re.compile(), re.match() and re.fullmatch()
+
+import re # The regex pattern
+
+# Define the patterns
+pattern_at = re.compile(r"([A-Z]+) is at (-?\d+),(-?\d+)")
+pattern_between = re.compile(r"([A-Z]+) is between ([A-Z]+) and ([A-Z]+)")
+pattern_from = re.compile(r"([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)")
+
+# Create an empty dictionary where we will store the coordinates
+coordinates = {}
+rules=[] # Temporary storage of all the relative positions, that we still need to figure out
+
+# Loop over the lines in the input
+for line in lines:
+
+    # maybe first sort it in a way (or write in a way) that the absolute coordinates are read first?
+
+    # Check lines for match(es)
+    line = line.strip()
+
+    if m:= pattern_at.fullmatch(line):
+    # Handle absolute coordinates
+    # retrieve the letter and its coordinates and store everything
+      name, x, y = m.groups()
+      coordinates[name] = (int(x),int(y))
+
+    elif m := pattern_between.fullmatch(line):
+        name, a, b = m.groups()
+        rules.append(("between", name, a, b))
+
+    elif m := pattern_from.fullmatch(line):
+        name, dx, dy, ref = m.groups()
+        rules.append(("from", name, int(dx), int(dy), ref))
+
+    else:
+      print("No match:", repr(line))  # catches regex surprises early
+
+
+    
+print(coordinates)
+print(rules)
