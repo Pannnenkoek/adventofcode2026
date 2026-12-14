@@ -78,7 +78,7 @@ pattern_from = re.compile(r"([A-Z]+) is ([+-]?\d+),([+-]?\d+) from ([A-Z]+)")
 
 # Create an empty dictionary where we will store the coordinates
 coordinates = {}
-rules=[] # Temporary storage of all the relative positions, that we still need to figure out
+rules={} # Temporary storage of all the relative positions, that we still need to figure out
 
 # Loop over the lines in the input
 for line in lines:
@@ -96,16 +96,90 @@ for line in lines:
 
     elif m := pattern_between.fullmatch(line):
         name, a, b = m.groups()
-        rules.append(("between", name, a, b))
+        #rules.append(("between", name, a, b)) # for a list
+        rules[name]=(("between", name, a, b))# for a dict
 
     elif m := pattern_from.fullmatch(line):
         name, dx, dy, ref = m.groups()
-        rules.append(("from", name, int(dx), int(dy), ref))
-
+        #rules.append(("from", name, int(dx), int(dy), ref)) # for a list
+        rules[name]=(("from", name, dx, dy, ref))# for a dict
+        
     else:
       print("No match:", repr(line))  # catches regex surprises early
 
 
     
-print(coordinates)
-print(rules)
+#print(coordinates)
+#print(rules)
+
+# Now we have to loop until 
+
+
+# Fill in all the knowns (absolutes)
+#
+
+# only the dependancies?
+# Look up shovel, it needs F and C
+# check is F is already known, is C is already known
+# For the unknown: look at what is needed
+# in this case, C is knonw and is not
+# look at line(s) where C is mentioned, in this case 'from', 'C', -91, 60, 'D'
+# requires D. Is D known? D is between E and B. Is E known (yes) is B known? no.
+# B is some distance from A. Is a known? yes. then we have everything.
+# for bigger puzzles this will take some time
+# a function known or a way to keep track if a waypoiny is known (both coordinates) are already computed
+# F known
+# C requires D
+# D requires E and B
+# E known
+# B requires A
+# A known
+# solution complete (3 unknowns B D and C and 3 knowns)
+# looks like a system of linear equations
+# this can be done with numpy and linalg, but i'd rather use a standard package
+
+# Loop over the thing backwards
+# the thing backwards reverse some array
+print(type(rules))
+
+# some recursive function
+def solve(letter):
+   result=0
+   # Relative coordinates are easy
+   if letter in coordinates:
+      return coordinates[letter]
+
+   # And if it's now already known?
+   rule = rules[letter]
+   
+   print(rule)
+   # Either way, return the result
+   coordinates[letter] = result
+
+   # for the case "from"
+   #something
+   dx=rule[2]
+   dy=rule[3]
+   coordinates[letter]=solve(rule[4])[0]+dx
+   coordinates[letter]=solve(rule[4])[1]+dy
+   print(dx)
+   print(dy)
+   # For the case "between"
+   #something
+
+   return result
+
+#print(rules[1])
+#
+print(solve("B"))
+
+
+
+# ("A",Ax,Ay,IsKnown)
+# from: B is dx,dy from A
+# ("B",Bx,By)
+# Bx=ax+dy  By=ay+dy
+# between: B is between A and C
+# Bx=0.5*(ax+cx) By=0.5(ay+cy)
+#
+###
